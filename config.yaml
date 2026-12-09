@@ -3,16 +3,14 @@ allow-lan: false
 mode: rule
 log-level: info
 
-proxy-providers:
-  local-vps:
-    type: file
-    path: ./vps-nodes.yaml
-
-proxy-groups:
-  - name: VPS
-    type: select
-    use:
-      - local-vps
+# 复制本文件，在本机用自己的完整节点参数替换下方示例，保留名称 VPS。
+proxies:
+- name: VPS
+  type: ss
+  server: vps.example.invalid
+  port: 443
+  cipher: aes-256-gcm
+  password: REPLACE_ME
 
 geo-auto-update: true
 geo-update-interval: 24
