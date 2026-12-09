@@ -1,0 +1,36 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxy-providers:
+  local-vps:
+    type: file
+    path: ./vps-nodes.yaml
+
+proxy-groups:
+  - name: VPS
+    type: select
+    use:
+      - local-vps
+
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb
+
+rules:
+  # 国外 AI 服务和主要海外平台优先。
+  - GEOSITE,category-ai-!cn,VPS
+  - GEOSITE,google,VPS
+  - GEOSITE,youtube,VPS
+  - GEOSITE,github,VPS
+  - GEOSITE,telegram,VPS
+  - GEOSITE,twitter,VPS
+  - GEOSITE,netflix,VPS
+  - GEOSITE,geolocation-!cn,VPS
+  - GEOSITE,cn,DIRECT
+  # 已知大陆 IP 直连，避免为了判定 IP 主动解析名单外的域名。
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,VPS
