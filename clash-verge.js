@@ -1,7 +1,7 @@
 function main(config) {
   // 改成现有订阅里的 VPS 节点名或专用策略组名。
   const vps = "VPS";
-  const rulesBaseUrl = "https://raw.githubusercontent.com/yangbooooo/clash-vps-rules/main";
+  const rulesBaseUrl = "https://raw.githubusercontent.com/daboge7/clash-vps-rules/main";
 
   const targets = [...(config.proxies || []), ...(config["proxy-groups"] || [])];
   if (!targets.some((target) => target.name === vps)) {
