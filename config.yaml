@@ -19,6 +19,8 @@ geox-url:
   mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb
 
 rules:
+  # Custom direct domains
+  - DOMAIN-SUFFIX,ideapex.net,DIRECT
   # AI sources: xiaolai/anthropic-claude-surge-rules-set, blackmatrix7/ios_rule_script, VPSDance/ai-proxy-rules
   # Includes overseas AI services and shared login, CDN and telemetry dependencies.
   - DOMAIN,ai.developer.meta.com,VPS

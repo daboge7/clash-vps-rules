@@ -39,10 +39,11 @@ Mihomo 从上到下匹配，第一条命中的规则决定出口。
 
 | 顺序 | 匹配条件 | 出口 |
 | --- | --- | --- |
-| 1 | 显式 AI 域名、后缀、关键词和正则，以及海外 AI 分类。覆盖主站、API、登录、CDN 等配套服务 | VPS |
-| 2 | Google、YouTube、GitHub、Telegram、Netflix 等平台分类，以及其他命中海外域名库的网站 | VPS |
-| 3 | 命中中国大陆域名库，或已知目标 IP 属于中国大陆 | DIRECT |
-| 4 | 其余域名和 IP | VPS |
+| 1 | 自定义直连域名（`ideapex.net` 及其子域名） | DIRECT |
+| 2 | 显式 AI 域名、后缀、关键词和正则，以及海外 AI 分类。覆盖主站、API、登录、CDN 等配套服务 | VPS |
+| 3 | Google、YouTube、GitHub、Telegram、Netflix 等平台分类，以及其他命中海外域名库的网站 | VPS |
+| 4 | 命中中国大陆域名库，或已知目标 IP 属于中国大陆 | DIRECT |
+| 5 | 其余域名和 IP | VPS |
 
 因此，海外规则与国内名单重叠时，海外规则优先。多个应用共用的登录或 CDN 域名也会按同一规则分流。`GEOIP,CN,DIRECT,no-resolve` 只检查已经知道的目标 IP，避免为了判断归属而主动解析名单外的域名。
 
