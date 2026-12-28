@@ -3,7 +3,7 @@ allow-lan: false
 mode: rule
 log-level: info
 
-# 复制本文件，在本机用自己的完整节点参数替换下方示例，保留名称 VPS。
+# VPS 是本机扩展脚本使用的固定节点名。订阅仅提供占位节点，真实参数请填写在 Clash Verge 的本地脚本中。
 proxies:
 - name: VPS
   type: ss

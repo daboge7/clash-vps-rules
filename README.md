@@ -7,31 +7,41 @@
 ## 导入和自动更新
 
 1. 在 Clash Verge Rev 的「订阅」页导入上面的地址，将订阅命名为 `VPS 分流`。在订阅设置里开启自动更新，间隔可设为 1440 分钟。
-2. 配置自己的节点。公开文件中的 `vps.example.invalid` 和 `REPLACE_ME` 是占位值。如果本机已配置下文所述的全局扩展脚本，直接沿用即可。
+2. 先按下文在本机设置节点，再刷新订阅。公开配置中的 `VPS` 为占位节点。
 3. 准备使用时选中该订阅，在首页选择「规则」模式。启用系统代理可接管遵循系统代理设置的应用；需要覆盖终端等应用时，可启用 TUN 虚拟网卡模式。
 
 ### 在本机注入节点
 
-打开「订阅」页的「全局扩展脚本」。下例只处理名为 `VPS 分流` 的订阅，并核对节点名称、协议和占位地址。先把示例字段换成自己的 Shadowsocks 节点参数；已有其他脚本逻辑时，把对应逻辑合入现有的 `main` 函数。真实凭据只保存在本机。
+在 Clash Verge Rev 的「订阅 → 全局扩展脚本」中配置自己的节点。下面以 VLESS + REALITY 为例。把示例对象替换成本机已验证可用的完整 Mihomo 节点，保留名称 `VPS`。地址、UUID 和 REALITY 参数只填在本机。已有其他订阅逻辑时，将以下处理合入现有的 `main`。
 
 ```javascript
 function main(config, profileName) {
   if (profileName !== "VPS 分流") return config;
 
-  const node = (config.proxies || []).find(
-    p => p.name === "VPS" && p.type === "ss" && p.server === "vps.example.invalid"
-  );
-  if (node) {
-    node.server = "你的服务器地址";
-    node.port = 443;                // 填写实际端口
-    node.cipher = "aes-256-gcm";    // 填写实际加密方式
-    node.password = "你的节点密码";
-  }
+  const index = (config.proxies || []).findIndex(node => node.name === "VPS");
+  if (index < 0) return config;
+  config.proxies[index] = {
+    name: "VPS",
+    type: "vless",
+    server: "vps.example.invalid",
+    port: 443,
+    uuid: "00000000-0000-4000-8000-000000000000",
+    network: "tcp",
+    tls: true,
+    udp: true,
+    flow: "xtls-rprx-vision",
+    servername: "sni.example.invalid",
+    "client-fingerprint": "chrome",
+    "reality-opts": {
+      "public-key": "REPLACE_WITH_REALITY_PUBLIC_KEY",
+      "short-id": "REPLACE_WITH_SHORT_ID"
+    }
+  };
   return config;
 }
 ```
 
-仅使用本地配置时，也可以下载 `config.yaml`，在 `proxies` 中直接填写完整节点参数，保留节点名 `VPS`，再通过「从文件导入」加载。后续仓库修改可通过远程订阅同步；本地导入的副本需要手动更新。
+每次订阅更新时，Clash Verge 会重新应用本机脚本。更换节点时，在本机替换整个节点对象，然后重新应用该订阅。其他协议也可沿用相同的节点名和分流规则。
 
 ## 分流顺序
 
